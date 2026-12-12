@@ -1,10 +1,10 @@
 (() => {
   // background.js injects this script on every completed page load, which can
   // happen more than once per document. Only set things up once.
-  if (window.__notSoLocalStorageInjected) {
+  if (window.__localStorageSyncInjected) {
     return;
   }
-  window.__notSoLocalStorageInjected = true;
+  window.__localStorageSyncInjected = true;
 
   const SYNC_DEBOUNCE_MS = 1000;
   let syncTimer = null;
@@ -39,7 +39,7 @@
       });
       lastSyncedJson = json;
     } catch (error) {
-      console.error("NotSoLocalStorage: failed to sync localStorage", error);
+      console.error("LocalStorage Sync: failed to sync localStorage", error);
     } finally {
       // Notify background script that sync is complete
       await browser.runtime.sendMessage({ type: "SYNC_COMPLETED" });
