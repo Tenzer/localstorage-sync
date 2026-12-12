@@ -2,7 +2,6 @@
   "manifest_version": 2,
   "name": "NotSoLocalStorage",
   "version": "1.0",
-  "license": "MIT",
   "description": "Sync localStorage across devices using Firefox Sync",
   "permissions": ["storage", "tabs", "<all_urls>", "activeTab"],
   "background": {
