@@ -3,7 +3,7 @@
   "name": "LocalStorage Sync",
   "version": "1.0.0",
   "description": "Sync localStorage across devices using Firefox Sync",
-  "permissions": ["storage", "tabs", "<all_urls>", "activeTab"],
+  "permissions": ["storage", "*://*/*"],
   "background": {
     "scripts": ["background.js"]
   },
