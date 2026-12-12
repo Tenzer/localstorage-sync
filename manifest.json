@@ -21,7 +21,10 @@
   },
   "browser_specific_settings": {
     "gecko": {
-      "id": "localstoragesync@tenzer.dk"
+      "id": "localstoragesync@tenzer.dk",
+      "data_collection_permissions": {
+        "required": ["none"]
+      }
     }
   }
 }
