@@ -32,11 +32,7 @@
     await browser.runtime.sendMessage({ type: "SYNC_STARTED" });
 
     try {
-      const domain = window.location.hostname;
-      const storageKey = `localStorage_${domain}`;
-      await browser.storage.sync.set({
-        [storageKey]: data,
-      });
+      await browser.runtime.sendMessage({ type: "SAVE_STORAGE", data });
       lastSyncedJson = json;
     } catch (error) {
       console.error("LocalStorage Sync: failed to sync localStorage", error);

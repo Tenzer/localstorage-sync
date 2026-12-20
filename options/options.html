@@ -32,17 +32,47 @@
         font-size: 0.8em;
         color: #888;
       }
+      summary.key-count {
+        cursor: pointer;
+      }
+      details[open] summary.key-count {
+        margin-bottom: 0.25em;
+      }
+      .domain-size {
+        font-weight: normal;
+        font-size: 0.9em;
+        color: #666;
+      }
+      .usage meter {
+        width: 20em;
+        max-width: 100%;
+      }
+      .usage-note {
+        font-size: 0.9em;
+        color: #666;
+      }
     </style>
   </head>
   <body>
     <h1>LocalStorage Sync</h1>
     <p>Sync localStorage to your Firefox Sync profile, to prevent it being lost upon browser reinstallation and to share it across devices</p>
+    <h2>Storage Usage</h2>
+    <div class="usage">
+      <meter id="usageMeter" min="0" max="102400" value="0"></meter>
+      <span id="usageText"></span>
+      <p class="usage-note">
+        Firefox Sync allows each extension to store up to 100 KB in total.
+        This limit is shared by all enabled domains and all of your devices.
+        If it is exceeded, localStorage for a domain can't be synced.
+      </p>
+    </div>
     <h2>Enabled Domains</h2>
     <div class="domain-list" id="domainList"></div>
     <div>
       <input type="text" id="newDomain" placeholder="Enter domain..." />
       <button id="addDomain">Add Domain</button>
     </div>
+    <script src="../storage.js"></script>
     <script src="options.js"></script>
   </body>
 </html>

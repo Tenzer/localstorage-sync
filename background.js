@@ -76,13 +76,12 @@ async function injectContentScript(tab) {
       });
 
       // Load synced data
-      const key = `localStorage_${domain}`;
-      const result = await browser.storage.sync.get(key);
+      const data = await readDomainData(domain);
 
-      if (result[key]) {
+      if (data) {
         await browser.tabs.sendMessage(tab.id, {
           type: "LOAD_STORAGE",
-          data: result[key],
+          data,
         });
       }
 
@@ -116,5 +115,8 @@ browser.runtime.onMessage.addListener((message, sender) => {
   } else if (message.type === "SYNC_COMPLETED") {
     syncingTabs.delete(sender.tab.id);
     updateIcon(sender.tab);
+  } else if (message.type === "SAVE_STORAGE") {
+    const domain = new URL(sender.tab.url).hostname;
+    return writeDomainData(domain, message.data);
   }
 });
